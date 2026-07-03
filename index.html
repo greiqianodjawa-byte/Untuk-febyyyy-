@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="id"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Blooming Flower</title>
+<style>
+html,body{margin:0;height:100%;overflow:hidden;background:#030712}
+#sky{position:fixed;inset:0;background:radial-gradient(circle at top,#112,#000 70%)}
+.star{position:absolute;width:2px;height:2px;background:#fff;border-radius:50%;animation:tw 2s infinite alternate}
+@keyframes tw{to{opacity:.2;transform:scale(.5)}}
+.ground{position:absolute;left:0;right:0;bottom:0;height:160px;background:#0a240f}
+.grass{position:absolute;bottom:0;width:3px;background:#4caf50;transform-origin:bottom;border-radius:2px;animation:sway 3s ease-in-out infinite}
+@keyframes sway{50%{transform:rotate(6deg)}}
+.flower{position:absolute;bottom:120px}
+.stem{width:6px;height:170px;background:#3fa34d;margin:auto;animation:grow 3s}
+@keyframes grow{from{height:0}to{height:170px}}
+.bloom{position:relative;width:70px;height:70px;margin-left:-32px;margin-top:-8px;animation:pop 1s 2.8s both}
+@keyframes pop{from{transform:scale(.2)}to{transform:scale(1)}}
+.p{position:absolute;width:28px;height:40px;background:#ff69b4;border-radius:50% 50% 15px 15px;box-shadow:0 0 15px #ff69b4}
+.p:nth-child(1){left:21px;top:0}.p:nth-child(2){left:0;top:18px;transform:rotate(-45deg)}
+.p:nth-child(3){right:0;top:18px;transform:rotate(45deg)}.p:nth-child(4){left:21px;top:30px}
+.c{position:absolute;width:18px;height:18px;background:#ffe066;border-radius:50%;left:26px;top:25px;box-shadow:0 0 10px #ffe066}
+.name{position:absolute;top:12%;width:100%;text-align:center;color:#fff;font:700 40px sans-serif;opacity:0;animation:show 2s 5s forwards;text-shadow:0 0 20px #fff}
+@keyframes show{to{opacity:1}}
+</style></head><body>
+<div id="sky"><div class="name">Agata Febrianti Sitar</div><div class="ground" id="ground"></div></div>
+<script>
+const sky=document.getElementById('sky'),g=document.getElementById('ground');
+for(let i=0;i<120;i++){let s=document.createElement('div');s.className='star';s.style.left=Math.random()*100+'%';s.style.top=Math.random()*100+'%';s.style.animationDelay=Math.random()*2+'s';sky.appendChild(s);}
+for(let i=0;i<220;i++){let r=document.createElement('div');r.className='grass';r.style.left=(i*6)+'px';r.style.height=(40+Math.random()*60)+'px';r.style.animationDelay=Math.random()*3+'s';g.appendChild(r);}
+[20,35,50,65,80].forEach((x,n)=>{let f=document.createElement('div');f.className='flower';f.style.left=x+'%';f.innerHTML='<div class=stem></div><div class=bloom><div class=p></div><div class=p></div><div class=p></div><div class=p></div><div class=c></div></div>';sky.appendChild(f);});
+</script></body></html>
